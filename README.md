@@ -339,7 +339,8 @@ is specified before it is built, covered by tests, and tried on a Home Assistant
 These checks run on every push to `main` and on every pull request:
 
 - `ruff check` and `ruff format --check` on Python 3.14
-- `pytest` on Python 3.14
+- `pytest` on Python 3.14, once with the minimum Home Assistant release from `hacs.json` and once with the release
+  pinned in `requirements_test.txt`
 - hassfest, Home Assistant's own validation of an integration
 - the HACS action, which validates the repository for the Marketplace
 
