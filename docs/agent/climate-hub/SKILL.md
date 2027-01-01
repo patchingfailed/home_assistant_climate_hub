@@ -284,6 +284,7 @@ Everything else is configuration and goes through the Home Assistant UI. Tell th
 | Weather service, area sync, `max_age`, burst duration, humidity threshold, outage delay | **Settings → Devices & services → Climate Hub**, gear icon (**Configure**) next to the entry. Not **System options** in ⋮. |
 | Add a room, outdoor side or window | Same page, **Add room**, **Add outdoor side**, **Add window** at the top. |
 | Sources and their order, main side, cover, contacts, facing, **Show individual readings** (room, section **Advanced**) | The gear icon on the card of the room, outdoor side or window (**Reconfigure …**). |
+| **Replace area sensor**: whether the area sync may replace a sensor the user set in the area (room or outdoor side, section **Advanced**) | Same gear icon. Shown only while **Keep areas up to date** is on and the area holds a sensor that is not Climate Hub's, or Climate Hub replaced one there. Off by default; switched off again, the replaced sensor comes back. |
 | Rename or delete one item | ⋮ on its card. Deleting a room keeps its windows; a repair offers to recreate the room. |
 | House plan (outdoor area and rooms per direction) | ⋮ next to the entry, **Reconfigure**. |
 
@@ -357,6 +358,7 @@ Collect the entities from the registry and the diagnostics, then check. Each fin
 | Outside values at `neighbour`, `opposite` or `weather` throughout | No outdoor side for that direction, or its sources failed. An outdoor side is a Home Assistant area: create one for that side, assign its outdoor sensor, then pick it in the house plan; or check the side's sources. |
 | Room without a `humidity` entity | No humidity source, so no `dry_room` advice: add one under **Humidity and pressure** on the room's card. |
 | Open repairs | Recipe "Diagnose a value". |
+| The area card shows another sensor than Climate Hub's | The area holds a sensor that is not Climate Hub's, and the area sync fills only empty fields. Ask the user; to replace it, turn on **Replace area sensor** on the card of the room or outdoor side. |
 | Window `state` `unknown` | **Reconfigure window**: check the contact, assign its texts in **Assign states**. |
 | Window open for days, or `cooling_down` / `heating_up` on for hours | Ask the user. A contact that came off its magnet keeps reporting `open`; check the contact entity itself. |
 | `strategy` missing | Set **Weather service** under **Configure**. |
