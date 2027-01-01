@@ -28,8 +28,8 @@ catalog; the README installs from the catalog search since 2026-11-28. 0.5.1 (on
 links the repair issues to the hub entry, so Home Assistant hides them while the entry is disabled (before, they stayed
 visible until the next restart), moves the test pin to 2026.12.4, lets CI test the minimum release as well (ADR-008)
 and adds **Replace area sensor** to the agent skill. 891 tests green on 2026.12.4; 0.5.0 also passed on 2027.1.0b0
-(890 tests), without a deprecation warning from `climate_hub`. Verified on DEV: no, 0.5.1 is not deployed yet. Build
-history: git log; the system as built:
+(890 tests), without a deprecation warning from `climate_hub`. Verified on DEV: no, the
+files are copied (2027-01-01), the restart is pending. Build history: git log; the system as built:
 `docs/logic.md`, `docs/integration.md`.
 
 Branches (CLAUDE.md rule 14): `main` is the current line and pushed; `docs/documentation`, `fix/doc-findings` (both
@@ -38,10 +38,10 @@ Branches (CLAUDE.md rule 14): `main` is the current line and pushed; `docs/docum
 
 ## Next
 
-1. **PROD to the Marketplace** (Felix, on PROD): PROD runs Home Assistant 2026.12.3 (read 2027-01-01), so
-   the minimum of `hacs.json` is met; HA backup; **Settings → Marketplace** → search `Climate Hub`; install 0.5.0; restart. Same folder, so entry,
-   unique IDs and history stay. From then on PROD only gets releases; `deploy.ps1 -Instance Prod` stays as an
-   emergency path (Felix, 2026-10-16).
+1. **PROD to the Marketplace** (Felix, on PROD): PROD runs Home Assistant 2026.12.3 (read 2027-01-01), so the minimum
+   of `hacs.json` is met. HA backup; **Settings → Marketplace** → search `Climate Hub`; install the newest release;
+   restart. Same folder, so entry, unique IDs and history stay. From then on PROD only gets releases;
+   `deploy.ps1 -Instance Prod` stays as an emergency path (Felix, 2026-10-16).
 2. **Mermaid labels** (optional): GitHub renders all 10 diagrams, but clips the longer transition labels of the
    goal state diagram in logic §9; shorter labels would read better.
 3. **Small check on DEV**: the repair menus `new_source` and `windows_without_room` carry `{area}` in their titles
