@@ -42,5 +42,6 @@ jobs:
         if: matrix.home-assistant == 'minimum'
         run: |
           version=$(python -c "import json; print(json.load(open('hacs.json'))['homeassistant'])")
-          pip install "pytest-homeassistant==$version"
+          # The 2026.11 test package pins habluetooth only in this extra; a newer one breaks its fixtures.
+          pip install "pytest-homeassistant[bluetooth]==$version"
       - run: python -m pytest
