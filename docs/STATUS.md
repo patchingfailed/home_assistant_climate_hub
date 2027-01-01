@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-28. The only place for project status.
+Updated 2027-01-01. The only place for project status.
 
 ## Now
 
@@ -24,7 +24,12 @@ sensor and puts it back (R11, integration §11). Old records load as `previous` 
 DEV (2026-11-27): yes for S6 through the flow API (user change kept, consent replaces and stores `previous`,
 withdrawing puts it back, old records migrated); S4/S4a only in tests, because DEV's single hub entry would have to
 be removed. The catalog PR `hacs/default` 15018 was merged on 2026-11-27, so Climate Hub is in the Marketplace
-catalog; the README installs from the catalog search since 2026-11-28. Build history: git log; the system as built:
+catalog; the README installs from the catalog search since 2026-11-28. 0.5.1 (on `chore/ha-2026.12`, not released yet)
+links the repair issues to the hub entry, so Home Assistant hides them while the entry is disabled (before, they stayed
+visible until the next restart), moves the test pin to 2026.12.4, lets CI test the minimum release as well (ADR-008)
+and adds **Replace area sensor** to the agent skill. 891 tests green on 2026.12.4; 0.5.0 also passed on 2027.1.0b0
+(890 tests), without a deprecation warning from `climate_hub`. Verified on DEV: no, 0.5.1 is not deployed yet. Build
+history: git log; the system as built:
 `docs/logic.md`, `docs/integration.md`.
 
 Branches (CLAUDE.md rule 14): `main` is the current line and pushed; `docs/documentation`, `fix/doc-findings` (both
@@ -33,8 +38,8 @@ Branches (CLAUDE.md rule 14): `main` is the current line and pushed; `docs/docum
 
 ## Next
 
-1. **PROD to the Marketplace** (Felix, on PROD): PROD needs Home Assistant 2026.11 first (`hacs.json` minimum),
-   then HA backup; **Settings → Marketplace** → search `Climate Hub`; install 0.5.0; restart. Same folder, so entry,
+1. **PROD to the Marketplace** (Felix, on PROD): PROD runs Home Assistant 2026.12.3 (read 2027-01-01), so
+   the minimum of `hacs.json` is met; HA backup; **Settings → Marketplace** → search `Climate Hub`; install 0.5.0; restart. Same folder, so entry,
    unique IDs and history stay. From then on PROD only gets releases; `deploy.ps1 -Instance Prod` stays as an
    emergency path (Felix, 2026-10-16).
 2. **Mermaid labels** (optional): GitHub renders all 10 diagrams, but clips the longer transition labels of the
