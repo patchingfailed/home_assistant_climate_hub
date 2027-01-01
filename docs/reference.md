@@ -457,7 +457,8 @@ is case-insensitive on the whole text and a text in none of the four lists is un
 ## Repairs
 
 Climate Hub raises up to three kinds of repair issues, all with severity warning. They are not persistent: after a
-restart they are created again when the condition still holds.
+restart they are created again when the condition still holds. While the Climate Hub entry is disabled, Home Assistant
+hides them.
 
 | Issue (`translation_key`) | Raised when | Fixing | Disappears when |
 |---|---|---|---|

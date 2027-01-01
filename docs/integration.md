@@ -140,8 +140,8 @@ Code: [`manifest.json`](../custom_components/climate_hub/manifest.json), [`hacs.
 - `hacs.json` carries `name` and `homeassistant` `2026.11.0` (ADR-008); the Marketplace offers a release only to
   installations on that version or newer.
 - `ConfigFlow.VERSION = 1`, `MINOR_VERSION = 1` (config entry version; no migration exists yet).
-- `brand/` holds the icon and logo images; `.github/workflows/` has `ci.yml`, `validate.yml` (hassfest and HACS
-  validation) and `release.yml`.
+- `brand/` holds the icon and logo images; `.github/workflows/` has `ci.yml` (ruff, and pytest on the pinned and
+  the minimum Home Assistant release, ADR-008), `validate.yml` (hassfest and HACS validation) and `release.yml`.
 
 ## 3. Configuration model
 
@@ -872,7 +872,8 @@ Issue IDs (frozen prefixes):
 | New source (R14) | `new_source_<subentry_id>_<entity_id>` | yes | after the first successful refresh and after each settled registry change (I4) |
 | Windows without a room (W11) | `windows_without_room_<area_id>` | yes | at setup (subentry changes reload) |
 
-All issues have severity warning and are not persistent: they are re-synced at setup, and Home Assistant keeps the
+All issues are linked to the hub entry (`config_entry_id`), so Home Assistant hides them while the entry is disabled.
+They have severity warning and are not persistent: they are re-synced at setup, and Home Assistant keeps the
 `dismissed_version` of an ignored issue when it is created again. Titles use the placeholders `title` (the subentry
 title) or `area`; the translation keys are `outage`, `outage_fallback`, `outage_none`, `new_source` and
 `windows_without_room`. Fixable issues carry their S11 text in the first step of the fix flow (hassfest allows
@@ -924,7 +925,7 @@ Tested: outage after the delay and its removal, the three outage variants, an ou
 issue that survives a failed room evaluation; R14 not raised for sources present at setup, for an entity classified
 only after setup or for a deliberately removed suggestion, raised for a new entity and for one moved into the area,
 not raised again after "ignore"; a changed subentry refreshes `seen`; both fix flows end to end; stale issues deleted at
-setup; issues removed with the entry.
+setup; issues hidden while the entry is disabled and removed with the entry.
 
 ## 11. Area sync (`area_sync.py`, R11, I5)
 

@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
-from homeassistant.config_entries import ConfigSubentry
+from homeassistant.config_entries import ConfigEntryDisabler, ConfigSubentry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
@@ -430,6 +430,47 @@ async def test_windows_without_room_and_adding_the_room(
     )
     await _advance(hass, freezer, RELOAD_DELAY + timedelta(seconds=1))
     assert _all(hass, "windows_without_room_") == {}
+
+
+# Link to the entry
+
+
+async def test_disabled_entry_hides_every_issue(
+    hass: HomeAssistant, house: House, freezer: FrozenDateTimeFactory
+) -> None:
+    """All three kinds belong to the entry; Home Assistant hides them with it."""
+    entry = _entry(house)
+    entry.add_to_hass(hass)
+    _add_subentry(
+        hass,
+        entry,
+        SUBENTRY_WINDOW,
+        "w_c",
+        _window_data(house, house.conservatory, "C", house.conservatory_window),
+    )
+    set_value(hass, house.bedroom_temp, "unavailable")
+    await _start(hass, entry)
+    await _run(hass, freezer, 6.5)
+    new = _add_sensor(hass, house, "extra_bedroom", house.bedroom)
+    await _settle(hass, freezer)
+    expected = {
+        f"outage_r_bedroom_{house.bedroom_temp}",
+        f"{BEDROOM_ISSUE}{new}",
+        f"windows_without_room_{house.conservatory}",
+    }
+    registry = ir.async_get(hass)
+    issues = _all(hass)
+    assert expected <= set(issues)
+    assert {issue.config_entry_id for issue in issues.values()} == {entry.entry_id}
+    assert not any(registry.async_is_hidden(issue) for issue in issues.values())
+
+    await hass.config_entries.async_set_disabled_by(
+        entry.entry_id, ConfigEntryDisabler.USER
+    )
+    await hass.async_block_till_done()
+    issues = _all(hass)
+    assert expected <= set(issues)
+    assert all(registry.async_is_hidden(issue) for issue in issues.values())
 
 
 # Cleanup
