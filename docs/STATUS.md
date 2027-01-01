@@ -24,13 +24,13 @@ sensor and puts it back (R11, integration §11). Old records load as `previous` 
 DEV (2026-11-27): yes for S6 through the flow API (user change kept, consent replaces and stores `previous`,
 withdrawing puts it back, old records migrated); S4/S4a only in tests, because DEV's single hub entry would have to
 be removed. The catalog PR `hacs/default` 15018 was merged on 2026-11-27, so Climate Hub is in the Marketplace
-catalog; the README installs from the catalog search since 2026-11-28. 0.5.1 (on `chore/ha-2026.12`, not released yet)
+catalog; the README installs from the catalog search since 2026-11-28. 0.5.1 (2027-01-02, tag `v0.5.1`)
 links the repair issues to the hub entry, so Home Assistant hides them while the entry is disabled (before, they stayed
 visible until the next restart), moves the test pin to 2026.12.4, lets CI test the minimum release as well (ADR-008)
-and adds **Replace area sensor** to the agent skill. 891 tests green on 2026.12.4; 0.5.0 also passed on 2027.1.0b0
-(890 tests), without a deprecation warning from `climate_hub`. Verified on DEV: no, the
-files are copied (2027-01-01), the restart is pending. Build history: git log; the system as built:
-`docs/logic.md`, `docs/integration.md`.
+and adds **Replace area sensor** to the agent skill. 891 tests green on 2026.12.4 and 2026.11.0; 0.5.0 also passed on
+2027.1.0b0 (890 tests), without a deprecation warning from `climate_hub`. Verified on DEV: yes (2027-01-02, 2026.12.4:
+entry loaded, no log entries, repair issues created); hiding them while the entry is disabled is covered by a test only.
+Build history: git log; the system as built: `docs/logic.md`, `docs/integration.md`.
 
 Branches (CLAUDE.md rule 14): `main` is the current line and pushed; `docs/documentation`, `fix/doc-findings` (both
 2026-10-19) and `docs/technical` (2026-10-20, merged as three rebuilt commits) were merged into it and deleted.
